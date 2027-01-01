@@ -245,7 +245,7 @@ html{scroll-behavior:smooth}
 body{background:#080808}
 body:after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:vxgrain 1.2s steps(6) infinite}
 @keyframes vxgrain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
-.vx-loader{position:fixed;inset:0;z-index:200;background:#080808;display:grid;place-items:center;align-content:center;gap:22px;transition:opacity .7s .2s,visibility .7s .2s}
+.vx-loader{position:fixed;inset:0;z-index:200;background:#080808;display:grid;place-items:center;align-content:center;gap:22px;transition:opacity .35s,visibility .35s}
 .vx-loader img{width:84px;animation:vxpulse 1s ease-in-out infinite alternate}.vx-loader span{width:120px;height:2px;background:#ffffff22;position:relative;overflow:hidden}.vx-loader span:after{content:"";position:absolute;inset:0;background:#B6FF00;transform:translateX(-100%);animation:vxload .9s ease-out forwards}
 @keyframes vxload{to{transform:none}}@keyframes vxpulse{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 .vx-ready .vx-loader{opacity:0;visibility:hidden}
@@ -4236,7 +4236,7 @@ dialog::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
 <section class="vx-float" id="signature" data-pages="home" data-vx-float data-autoplay="1" data-interval="6000" aria-roledescription="carousel" aria-label="Signature pieces">
 <div class="vx-float__head"><p class="vx-eyebrow">The signature edit</p><h2>PIECES THAT MOVE.</h2></div>
 <div class="vx-float__stage" data-vx-stage tabindex="0" aria-live="off"><a class="vx-float__item" draggable="false" href="#/product/neon-edge-hoodie" data-vx-open="neon-edge-hoodie" data-vx-item aria-roledescription="slide" aria-label="1 of 3: Neon Edge Hoodie">
-<span class="vx-float__bob" style="--delay:-0.0s"><img src="assets/neon-edge-hoodie.jpg" alt="Neon Edge Hoodie — original VAT IMPEX design, black hoodie with neon-green geometric graphics — VAT IMPEX anime streetwear from Pakistan, order on WhatsApp" loading="eager" decoding="async" draggable="false"></span>
+<span class="vx-float__bob" style="--delay:-0.0s"><img src="assets/neon-edge-hoodie.jpg" alt="Neon Edge Hoodie — original VAT IMPEX design, black hoodie with neon-green geometric graphics — VAT IMPEX anime streetwear from Pakistan, order on WhatsApp" loading="lazy" decoding="async" draggable="false"></span>
 <span class="vx-float__tag">Neon Edge Hoodie<small>$18 Rs 5,000</small></span></a><a class="vx-float__item" draggable="false" href="#/product/cosmic-anime-dragon-hoodie" data-vx-open="cosmic-anime-dragon-hoodie" data-vx-item aria-roledescription="slide" aria-label="2 of 3: Cosmic Anime Dragon Hoodie">
 <span class="vx-float__bob" style="--delay:-1.3s"><img src="assets/dragon-hoodie.jpg" alt="Anime Dragon Hoodie — original VAT IMPEX design, white body, navy sleeves, blue cosmic dragon back artwork — VAT IMPEX anime streetwear from Pakistan, order on WhatsApp" loading="lazy" decoding="async" draggable="false"></span>
 <span class="vx-float__tag">Cosmic Anime Dragon Hoodie<small>$18 Rs 5,000</small></span></a><a class="vx-float__item" draggable="false" href="#/product/battle-armor-compression-shirt" data-vx-open="battle-armor-compression-shirt" data-vx-item aria-roledescription="slide" aria-label="3 of 3: Battle Armor Compression Shirt">
@@ -4808,7 +4808,7 @@ function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearT
 function renderBag(){document.getElementById('bag-count').textContent=bag.length;
 var wrap=document.getElementById('bag-items');wrap.innerHTML='';
 bag.forEach(function(id,i){var p=P[id];var row=document.createElement('div');row.className='bag-item';
-row.innerHTML='<img src="'+(p.img||'assets/logo.jpg')+'" alt=""><div><h3></h3><p></p></div>';
+row.innerHTML='<img src="'+(p.img||'assets/logo.jpg')+'" alt="" loading="lazy" decoding="async"><div><h3></h3><p></p></div>';
 row.querySelector('h3').textContent=p.name;row.querySelector('p').textContent=p.price;
 var b=document.createElement('button');b.type='button';b.textContent='Remove';
 b.addEventListener('click',function(){bag.splice(i,1);renderBag();});
@@ -4855,12 +4855,12 @@ document.getElementById('vx-lb-price').textContent=p.name+' — '+p.price+'. Siz
 
 <script>
 (function(){var r=matchMedia('(prefers-reduced-motion: reduce)').matches,b=document.body;
-function ready(){b.classList.add('vx-ready')}if(r)ready();else{window.addEventListener('load',function(){setTimeout(ready,350)});setTimeout(ready,1400)}
+function ready(){b.classList.add('vx-ready')}if(r)ready();else{window.addEventListener('load',function(){setTimeout(ready,80)});setTimeout(ready,800)}
 var hd=document.querySelector('.header'),ph=document.querySelector('.vx-hero__photo'),hero=document.querySelector('.vx-hero');
 var hh=hero?hero.offsetHeight:0,sraf=0,stuck=null;addEventListener('resize',function(){hh=hero?hero.offsetHeight:0},{passive:true});
 function sc(){sraf=0;var y=scrollY,st=y>40;if(hd&&st!==stuck){stuck=st;hd.classList.toggle('is-stuck',st)}if(!r&&ph&&y<hh+200)ph.style.translate='0 '+(y*.08).toFixed(1)+'px'}
 function sreq(){if(!sraf)sraf=requestAnimationFrame(sc)}sc();addEventListener('scroll',sreq,{passive:true});
-if('IntersectionObserver' in window&&!r){var pio=new IntersectionObserver(function(en){en.forEach(function(x){x.target.classList.toggle('vx-paused',!x.isIntersecting)})},{rootMargin:'80px'});document.querySelectorAll('.vx-marquee,.vx-float,.mo').forEach(function(e){pio.observe(e)})}
+if('IntersectionObserver' in window&&!r){var pio=new IntersectionObserver(function(en){en.forEach(function(x){x.target.classList.toggle('vx-paused',!x.isIntersecting)})},{rootMargin:'80px'});document.querySelectorAll('.vx-marquee,.vx-float,.mo,.vx-hero').forEach(function(e){pio.observe(e)})}
 document.querySelectorAll('.vx-section,.vx-panels,.vx-brand,.vx-benefits').forEach(function(e){e.classList.add('vx-reveal')});
 if('IntersectionObserver' in window&&!r){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});document.querySelectorAll('.vx-reveal').forEach(function(e){io.observe(e)})}else document.querySelectorAll('.vx-reveal').forEach(function(e){e.classList.add('in')});
 var st=document.querySelector('[data-vx-stage]');if(st&&!r&&matchMedia('(hover:hover)').matches){st.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var k=st.getBoundingClientRect(),x=(e.clientX-k.left)/k.width-.5,y=(e.clientY-k.top)/k.height-.5;st.querySelectorAll('.vx-float__bob').forEach(function(el,i){var a=el.parentNode.classList.contains('is-active')?1:.5;el.style.setProperty('--tx',(x*-26*a)+'px');el.style.setProperty('--ty',(y*-16*a)+'px')})});st.addEventListener('pointerleave',function(){st.querySelectorAll('.vx-float__bob').forEach(function(el){el.style.setProperty('--tx','0px');el.style.setProperty('--ty','0px')})})}
@@ -5120,16 +5120,17 @@ route();
 #hc-ny-strip b{color:#49ff00}#hc-ny-strip .gold{color:#ffd24d}
 #hc-ny-strip button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1}
 #hc-ny-canvas{position:fixed;inset:0;z-index:99997;pointer-events:none}
-@media(max-width:640px){#hc-ny-strip{font-size:13px;padding:9px 38px}}
+body{padding-top:42px}body .header{top:42px}body.hc-ny-closed{padding-top:0}body.hc-ny-closed .header{top:0}
+@media(max-width:640px){#hc-ny-strip{font-size:13px;padding:9px 38px}body{padding-top:38px}body .header{top:38px}body.hc-ny-closed{padding-top:0}body.hc-ny-closed .header{top:0}}
 </style>
-<div id="hc-ny-strip">🎉 <b>Happy New Year <span class="gold">2027</span></b> · New Year, New Creations ✨<button aria-label="Close" onclick="document.getElementById('hc-ny-strip').remove()">×</button></div>
+<div id="hc-ny-strip">🎉 <b>Happy New Year <span class="gold">2027</span></b> · New Year, New Creations ✨<button aria-label="Close" onclick="document.getElementById('hc-ny-strip').remove();document.body.classList.add('hc-ny-closed')">×</button></div>
 <canvas id="hc-ny-canvas"></canvas>
 <script>
 (function(){var c=document.getElementById('hc-ny-canvas'),x=c.getContext('2d'),W,H,P=[],cols=['#49ff00','#ffd24d','#ffffff','#00e0ff','#ff5da2'];
 function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
-function burst(px,py,dir){for(var i=0;i<70;i++){var a=(Math.random()*0.9-0.45)+(dir>0?0.5:Math.PI-0.5),s=4+Math.random()*8;
+function burst(px,py,dir){for(var i=0;i<40;i++){var a=(Math.random()*0.9-0.45)+(dir>0?0.5:Math.PI-0.5),s=4+Math.random()*8;
 P.push({x:px,y:py,vx:Math.cos(a)*s*dir,vy:-Math.abs(Math.sin(a)*s)-3,g:.16+Math.random()*.08,w:5+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,col:cols[i%cols.length],life:110+Math.random()*50})}}
-burst(10,70,1);burst(W-10,70,-1);setTimeout(function(){burst(10,H*0.35,1);burst(W-10,H*0.35,-1)},450);
+burst(10,70,1);burst(W-10,70,-1);setTimeout(function(){P=[];if(c.parentNode)c.remove()},4500);setTimeout(function(){burst(10,H*0.35,1);burst(W-10,H*0.35,-1)},450);
 setTimeout(function(){burst(W*0.15,60,1);burst(W*0.85,60,-1)},950);
 (function tick(){x.clearRect(0,0,W,H);P=P.filter(function(p){return p.life>0&&p.y<H+30});
 P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.99;p.r+=p.vr;p.life--;
